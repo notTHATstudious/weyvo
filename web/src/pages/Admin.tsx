@@ -281,7 +281,7 @@ function ChatReports() {
           </p>
           <pre style={{ margin: '10px 0 0', fontFamily: 'inherit', fontSize: 14, lineHeight: 1.5, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{r.transcript}</pre>
           <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
-            <button type="button" className="btn" style={{ minHeight: 38, background: '#1C1B18', color: '#fff' }}
+            <button type="button" className="btn" style={{ minHeight: 38, background: '#171920', color: '#fff' }}
               onClick={async () => { await api.adminSuspend(r.reported); await api.adminChatReportDone(r.id); setVersion((v) => v + 1); }}>Suspend {r.reported}</button>
             <button type="button" className="btn btn-outline" style={{ minHeight: 38 }}
               onClick={async () => { await api.adminChatReportDone(r.id); setVersion((v) => v + 1); }}>Done</button>
@@ -401,7 +401,7 @@ function ReportCard({ r, onDone }: { r: AdminReport; onDone: () => void }) {
         {!suspending ? (
           <button type="button" className="btn btn-outline" style={{ minHeight: 38 }} onClick={() => setSuspending(true)}>Suspend author…</button>
         ) : (
-          <button type="button" className="btn" style={{ minHeight: 38, background: '#1C1B18', color: '#fff' }}
+          <button type="button" className="btn" style={{ minHeight: 38, background: '#171920', color: '#fff' }}
             onClick={() => run(async () => { await api.adminSuspend(r.author); await api.adminDecide(r.kind, r.id, 'hide'); })}>
             Suspend {r.author} and hide
           </button>

@@ -85,11 +85,11 @@ export function Create() {
             <h1 className="display rise" style={{ margin: '10px 0 6px', fontSize: 44 }}>What are we making today?</h1>
             <TravelOnlyNote />
             <p style={{ margin: '0 0 22px', fontSize: 15, color: 'var(--ink-soft)' }}>Pick one. You can save a draft any time.</p>
-            <button type="button" onClick={() => setMode('full')} className="lift rise" style={{ width: '100%', textAlign: 'left', border: 0, padding: 0, background: '#1C1B18', color: '#FBF8F2', borderRadius: 22, overflow: 'hidden', display: 'block', marginBottom: 14 }}>
+            <button type="button" onClick={() => setMode('full')} className="lift rise" style={{ width: '100%', textAlign: 'left', border: 0, padding: 0, background: '#171920', color: '#FFFFFF', borderRadius: 22, overflow: 'hidden', display: 'block', marginBottom: 14 }}>
               <div style={{ height: 170 }}><Photo scene="mountain" /></div>
               <div style={{ padding: '16px 18px 18px' }}>
                 <span className="display" style={{ fontSize: 28, display: 'block' }}>A full trip</span>
-                <span style={{ display: 'block', marginTop: 6, fontSize: 14, lineHeight: 1.5, color: '#CFC8BA' }}>A magazine issue. Cover photo, story sections with photos, favourite moments and end credits.</span>
+                <span style={{ display: 'block', marginTop: 6, fontSize: 14, lineHeight: 1.5, color: '#B9BDC9' }}>A magazine issue. Cover photo, story sections with photos, favourite moments and end credits.</span>
               </div>
             </button>
             <button type="button" onClick={() => setMode('short')} className="lift rise" style={{ width: '100%', textAlign: 'left', border: '1px solid var(--ink)', padding: 0, background: 'var(--card)', color: 'var(--ink)', borderRadius: 22, overflow: 'hidden', display: 'flex' }}>

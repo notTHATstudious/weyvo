@@ -7,7 +7,7 @@ export function useIssueFonts() {
     const link = document.createElement('link');
     link.id = 'issue-fonts';
     link.rel = 'stylesheet';
-    link.href = 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,500&family=Caveat:wght@500;700&display=swap';
+    link.href = 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,500&family=Caveat:wght@500;700&display=swap';
     document.head.appendChild(link);
   }, []);
 }

@@ -10,7 +10,7 @@ const CHECK_EVERY = 3 * 60 * 1000;
 let latest: { at: number; checked: number; author: string | null } | null = null;
 const listeners = new Set<() => void>();
 
-function seenAt(): number {
+export function seenAt(): number {
   try {
     return Number(localStorage.getItem(KEY) ?? 0);
   } catch {

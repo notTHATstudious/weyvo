@@ -101,7 +101,7 @@ services:
       # The sha256 is the small theme script in index.html; update it if that script changes.
       - path: /*
         name: Content-Security-Policy-Report-Only
-        value: "default-src 'self'; script-src 'self' 'sha256-qcRjETcgHmzFKblVZsG2hcOTUnkJq6kyrKX2TFksbno=' https://checkout.razorpay.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://*.razorpay.com; connect-src 'self' https://photon.komoot.io https://*.sentry.io https://*.razorpay.com; frame-src https://bubdub-s-atlas.onrender.com https://*.razorpay.com; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'none'"
+        value: "default-src 'self'; script-src 'self' 'sha256-hzGghojCLch3vuYv7cjeulnT+ewejZMjgxPS6S5wCxw=' https://checkout.razorpay.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://*.razorpay.com; connect-src 'self' https://photon.komoot.io https://*.sentry.io https://*.razorpay.com; frame-src https://bubdub-s-atlas.onrender.com https://*.razorpay.com; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'none'"
       - path: /*
         name: X-Content-Type-Options
         value: nosniff

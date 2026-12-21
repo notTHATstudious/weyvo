@@ -4,7 +4,7 @@
 //    its own small copy), and nothing is cached for other sites.
 // 2. Push notifications: shows them and opens the right page when one is tapped.
 
-const APP = 'weyvo-app-v2';
+const APP = 'weyvo-app-v3';
 const PHOTOS = 'weyvo-photos';
 const MAX_PHOTOS = 120;
 

@@ -113,13 +113,13 @@ export function Story() {
       {trip.locked ? (
         <>
           <div style={{ position: 'relative', marginTop: -110, height: 110, background: 'linear-gradient(to bottom, transparent, var(--paper))' }} />
-          <div className="rise" style={{ margin: '0 16px', background: '#1C1B18', color: '#FBF8F2', borderRadius: 24, padding: '24px 22px' }}>
+          <div className="rise" style={{ margin: '0 16px', background: '#171920', color: '#FFFFFF', borderRadius: 24, padding: '24px 22px' }}>
             <p className="eyebrow" style={{ color: 'var(--gold)' }}>You've read {share}% of this story</p>
             <p className="display" style={{ margin: '10px 0 0', fontSize: 30 }}>The best part is still to come.</p>
-            <p style={{ margin: '10px 0 0', fontSize: 14, lineHeight: 1.5, color: '#CFC8BA' }}>Join free to finish it, save places to your map and ask {firstName} anything.</p>
-            <Link to={`/signin?mode=join&next=${next}`} className="btn btn-block" style={{ marginTop: 18, background: '#FBF8F2', color: '#1C1B18' }}>Join free</Link>
-            <p style={{ margin: '14px 0 0', textAlign: 'center', fontSize: 13, color: '#CFC8BA' }}>
-              Already a member? <Link to={`/signin?next=${next}`} style={{ color: '#FBF8F2', fontWeight: 600 }}>Sign in</Link>
+            <p style={{ margin: '10px 0 0', fontSize: 14, lineHeight: 1.5, color: '#B9BDC9' }}>Join free to finish it, save places to your map and ask {firstName} anything.</p>
+            <Link to={`/signin?mode=join&next=${next}`} className="btn btn-block" style={{ marginTop: 18, background: '#FFFFFF', color: '#171920' }}>Join free</Link>
+            <p style={{ margin: '14px 0 0', textAlign: 'center', fontSize: 13, color: '#B9BDC9' }}>
+              Already a member? <Link to={`/signin?next=${next}`} style={{ color: '#FFFFFF', fontWeight: 600 }}>Sign in</Link>
             </p>
           </div>
         </>
@@ -233,7 +233,7 @@ function OwnerBar({ id, slug, status, visibility, full }: { id: number; slug: st
       {!confirming ? (
         <>
           <Link to={`/trips/${slug}/edit`} state={{ back: true }} className="btn btn-primary" style={{ minHeight: 40 }}>Edit</Link>
-          {full && <Link to={`/trips/${slug}/print`} className="btn btn-outline" style={{ minHeight: 40 }}>Print issue</Link>}
+          {full && <Link to={`/trips/${slug}/print`} className="btn btn-outline" style={{ minHeight: 40 }}>Make magazine PDF</Link>}
           <button type="button" className="btn btn-outline" style={{ minHeight: 40 }} onClick={() => setConfirming(true)}>Delete</button>
         </>
       ) : (

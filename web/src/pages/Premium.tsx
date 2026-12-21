@@ -71,7 +71,7 @@ export function Premium() {
           name: 'Weyvo',
           description: period === 'MONTH' ? 'Premium · 1 month' : 'Premium · 1 year',
           prefill: { name: user!.displayName },
-          theme: { color: '#1F4D3A' },
+          theme: { color: '#5B3DF5' },
           handler: async (r: RazorpayResponse) => {
             try {
               setCurrent(await api.verifyPayment(r.razorpay_order_id, r.razorpay_payment_id, r.razorpay_signature));
@@ -154,8 +154,8 @@ export function Premium() {
             )}
             {p.available && wp && (
               <label style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 10, padding: '12px 14px', borderRadius: 16, cursor: canUse ? 'pointer' : 'default',
-                color: '#2A1E06', background: 'linear-gradient(135deg, #F7D58A, #E3A23B)', opacity: canUse ? 1 : 0.75 }}>
-                <input type="checkbox" checked={canUse && usePoints} disabled={!canUse} onChange={(e) => setUsePoints(e.target.checked)} style={{ width: 20, height: 20, accentColor: '#2A1E06' }} />
+                color: 'var(--on-green)', background: 'var(--green)', opacity: canUse ? 1 : 0.75 }}>
+                <input type="checkbox" checked={canUse && usePoints} disabled={!canUse} onChange={(e) => setUsePoints(e.target.checked)} style={{ width: 20, height: 20, accentColor: 'var(--gold)' }} />
                 <span style={{ flex: 1, fontSize: 14 }}>
                   <strong>Use Wey points</strong>
                   <span style={{ display: 'block', fontSize: 12 }}>
@@ -231,7 +231,7 @@ function Compare({ free, premium }: { free: PlanLimits; premium: PlanLimits }) {
   );
 }
 
-const CONFETTI_COLORS = ['#E3A23B', '#1F4D3A', '#F1E3C4', '#C97B4A', '#4C8C9A'];
+const CONFETTI_COLORS = ['#C6F432', '#5B3DF5', '#FF6FA5', '#C97B4A', '#4C8C9A'];
 
 /** Full-screen welcome after payment. CSS-only confetti: no images, no libraries. */
 function Welcome({ until, limits, onClose }: { until: string | null; limits: PlanLimits; onClose: () => void }) {
@@ -245,7 +245,7 @@ function Welcome({ until, limits, onClose }: { until: string | null; limits: Pla
             animationDuration: `${2.4 + (i % 5) * 0.35}s`, width: i % 3 ? 8 : 12, height: i % 3 ? 14 : 8, borderRadius: i % 4 === 0 ? '50%' : 2 }} />
       ))}
       <div className="rise" style={{ position: 'relative', maxWidth: 420, textAlign: 'center' }}>
-        <div aria-hidden="true" className="badge-pop" style={{ width: 84, height: 84, margin: '0 auto 18px', borderRadius: '50%', background: 'var(--gold)', color: '#1C1B18', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div aria-hidden="true" className="badge-pop" style={{ width: 84, height: 84, margin: '0 auto 18px', borderRadius: '50%', background: 'var(--gold)', color: '#171920', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <Icon.check size={40} />
         </div>
         <p className="eyebrow" style={{ color: 'var(--gold)' }}>Payment confirmed</p>

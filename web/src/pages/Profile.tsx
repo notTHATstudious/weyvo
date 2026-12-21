@@ -92,7 +92,7 @@ export function Profile() {
       </div>
 
       <div style={{ padding: '8px 20px 0', display: 'flex', gap: 18, alignItems: 'center' }}>
-        <span style={{ flex: '0 0 auto', borderRadius: '50%', padding: p.premium ? 3 : 0, background: p.premium ? 'linear-gradient(135deg, #F6D58B, #E3A23B 55%, #B87A1E)' : 'none' }}>
+        <span style={{ flex: '0 0 auto', borderRadius: '50%', padding: p.premium ? 3 : 0, background: p.premium ? 'var(--green)' : 'none' }}>
           {isMe
             ? <Link to="/profile/edit" aria-label="Edit profile" style={{ display: 'block', borderRadius: '50%' }}><Avatar name={p.displayName} url={p.avatarUrl} size={84} ring="var(--card)" /></Link>
             : <Avatar name={p.displayName} url={p.avatarUrl} size={84} ring="var(--card)" />}
@@ -188,7 +188,7 @@ function PremiumBadge() {
   return (
     <span title="Weyvo Premium member"
       style={{ alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: 6, padding: '5px 11px 5px 9px', borderRadius: 999,
-        background: 'linear-gradient(135deg, #F6D58B 0%, #E3A23B 55%, #C68A2B 100%)', color: '#2A1E08',
+        background: 'var(--gold)', color: 'var(--on-gold)',
         boxShadow: 'inset 0 1px 0 rgba(255,255,255,.55), 0 2px 8px rgba(199,138,43,.35)',
         fontSize: 11, fontWeight: 700, letterSpacing: '.14em', textTransform: 'uppercase' }}>
       <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z" /></svg>

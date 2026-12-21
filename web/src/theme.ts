@@ -4,9 +4,9 @@ export type Theme = 'light' | 'dark';
 
 function readTheme(): Theme {
   try {
-    return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+    return localStorage.getItem('weyvo-theme') === 'light' ? 'light' : 'dark';
   } catch {
-    return 'light';
+    return 'dark';
   }
 }
 
@@ -17,7 +17,7 @@ export function useTheme() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     try {
-      localStorage.setItem('theme', theme);
+      localStorage.setItem('weyvo-theme', theme);
     } catch {
       // storage unavailable (private mode): theme still applies for this visit
     }

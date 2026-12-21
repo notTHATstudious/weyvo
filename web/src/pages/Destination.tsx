@@ -54,7 +54,7 @@ export function Destination() {
       </div>
 
       <div style={{ margin: '18px 20px 0' }}>
-        <MapView pins={[{ placeSlug: place.slug, name: place.name, country: place.country, lat: place.lat, lng: place.lng, trips: [] }]} color="#1F4D3A" height={200} zoom={8} />
+        <MapView pins={[{ placeSlug: place.slug, name: place.name, country: place.country, lat: place.lat, lng: place.lng, trips: [] }]} color="#5B3DF5" height={200} zoom={8} />
       </div>
 
       {place.months.some((m) => m > 0) && (

@@ -65,28 +65,9 @@ export function ShortStories() {
 
   const total = story ? story.totalSections : 1;
   const n = Math.max(1, list.length);
-  const authorAt = (i: number) => list[((i % n) + n) % n]?.author.username;
   useEffect(() => { setMenu('closed'); setMenuError(''); }, [si]);
   const nextStory = () => { setSi((i) => (i + 1) % n); setPi(0); };
   const prevStory = () => { setSi((i) => (i - 1 + n) % n); setPi(0); };
-  // The buttons move between people: skip the rest of this person's stories, or go back to the start of the previous person's.
-  const nextPerson = () => {
-    setSi((i) => {
-      for (let step = 1; step < n; step++) if (authorAt(i + step) !== authorAt(i)) return (i + step) % n;
-      return (i + 1) % n;
-    });
-    setPi(0);
-  };
-  const prevPerson = () => {
-    setSi((i) => {
-      let j = i;
-      for (let step = 1; step < n; step++) if (authorAt(i - step) !== authorAt(i)) { j = i - step; break; }
-      if (j === i) return (i - 1 + n) % n;
-      while (j - 1 > i - n && authorAt(j - 1) === authorAt(j)) j--;
-      return ((j % n) + n) % n;
-    });
-    setPi(0);
-  };
   const nextPhoto = () => (pi < total - 1 ? setPi(pi + 1) : nextStory());
   const prevPhoto = () => (pi > 0 ? setPi(pi - 1) : prevStory());
 
@@ -143,7 +124,7 @@ export function ShortStories() {
       <div style={{ padding: 24, display: 'flex', flexDirection: 'column', justifyContent: 'center', height: '100%', gap: 16 }}>
         <p className="display" style={{ margin: 0, fontSize: 30 }}>{friendly(feed.error.message).title}</p>
         <p style={{ margin: 0, opacity: 0.85 }}>{friendly(feed.error.message).body}</p>
-        <button type="button" className="btn" style={{ background: '#FBF8F2', color: '#1C1B18', alignSelf: 'flex-start' }} onClick={feed.retry}>Try again</button>
+        <button type="button" className="btn" style={{ background: '#FFFFFF', color: '#171920', alignSelf: 'flex-start' }} onClick={feed.retry}>Try again</button>
         <Link to="/discover" className="btn" style={{ alignSelf: 'flex-start', background: 'transparent', color: '#fff', border: '1px solid rgba(255,255,255,.45)' }}>Back to Discover</Link>
       </div>,
     );
@@ -153,7 +134,7 @@ export function ShortStories() {
       <div style={{ padding: 24, display: 'flex', flexDirection: 'column', justifyContent: 'center', height: '100%', gap: 16 }}>
         <p className="display" style={{ margin: 0, fontSize: 34 }}>No short stories yet.</p>
         <p style={{ margin: 0, opacity: 0.85 }}>A weekend, a one-night stay, a long drive. Be the first.</p>
-        <Link to="/create?type=short" className="btn" style={{ background: '#FBF8F2', color: '#1C1B18', alignSelf: 'flex-start' }}>Post a short story</Link>
+        <Link to="/create?type=short" className="btn" style={{ background: '#FFFFFF', color: '#171920', alignSelf: 'flex-start' }}>Post a short story</Link>
         <Link to="/discover" className="btn" style={{ alignSelf: 'flex-start', background: 'transparent', color: '#fff', border: '1px solid rgba(255,255,255,.45)' }}>Back to Discover</Link>
       </div>,
     );
@@ -245,7 +226,7 @@ export function ShortStories() {
       <div className="scroll-x" style={{ position: 'absolute', top: 80, left: 14, right: 14 }}>
         {FILTERS.map((f) => (
           <button key={f} type="button" onClick={() => { setFilter(f); setSi(0); setPi(0); }}
-            style={{ minHeight: 34, padding: '0 12px', borderRadius: 999, border: '1px solid rgba(255,255,255,.35)', background: filter === f ? '#FBF8F2' : 'rgba(0,0,0,.25)', color: filter === f ? '#1C1B18' : '#fff', fontSize: 12, fontWeight: 500, whiteSpace: 'nowrap' }}>
+            style={{ minHeight: 34, padding: '0 12px', borderRadius: 999, border: '1px solid rgba(255,255,255,.35)', background: filter === f ? '#FFFFFF' : 'rgba(0,0,0,.25)', color: filter === f ? '#171920' : '#fff', fontSize: 12, fontWeight: 500, whiteSpace: 'nowrap' }}>
             {f === 'ALL' ? 'All' : TAG_LABEL[f]}
           </button>
         ))}
@@ -255,7 +236,7 @@ export function ShortStories() {
       {hidden && (
         <div style={{ position: 'absolute', left: 24, right: 24, top: '34%', textAlign: 'center' }}>
           <p className="display" style={{ margin: 0, fontSize: 28 }}>{story!.totalSections - story!.sections.length} more photo{story!.totalSections - story!.sections.length === 1 ? '' : 's'} in this story</p>
-          <Link to={`/signin?mode=join&next=${next}`} className="btn" style={{ marginTop: 16, background: '#FBF8F2', color: '#1C1B18' }}>Join free to see them</Link>
+          <Link to={`/signin?mode=join&next=${next}`} className="btn" style={{ marginTop: 16, background: '#FFFFFF', color: '#171920' }}>Join free to see them</Link>
         </div>
       )}
 
@@ -270,7 +251,7 @@ export function ShortStories() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6, alignItems: 'center', fontSize: 11 }}>
             {/* No Want to go on your own short story; the count still shows. */}
             {!mine && <button type="button" aria-label="Want to go" aria-pressed={isWanted} onClick={toggleWant}
-              style={{ width: 52, height: 52, borderRadius: '50%', border: 0, background: isWanted ? 'var(--gold)' : 'rgba(255,255,255,.18)', color: isWanted ? '#1C1B18' : '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', animation: isWanted ? 'pop .35s ease-out' : undefined }}>
+              style={{ width: 52, height: 52, borderRadius: '50%', border: 0, background: isWanted ? 'var(--gold)' : 'rgba(255,255,255,.18)', color: isWanted ? 'var(--on-gold)' : '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', animation: isWanted ? 'pop .35s ease-out' : undefined }}>
               <Icon.pin size={24} />
             </button>}
             {mine && <span aria-hidden="true" style={{ width: 52, height: 52, borderRadius: '50%', background: 'rgba(255,255,255,.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon.pin size={24} /></span>}
@@ -279,12 +260,7 @@ export function ShortStories() {
             <span>Open</span>
           </div>
         </div>
-        <div style={{ display: 'flex', gap: 10 }}>
-          <button type="button" onClick={prevPerson} aria-label="Previous person" style={{ width: 56, height: 56, borderRadius: 18, border: '1px solid rgba(255,255,255,.4)', background: 'rgba(255,255,255,.08)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon.chevronUp /></button>
-          <button type="button" onClick={nextPerson} style={{ flex: 1, height: 56, borderRadius: 18, border: 0, background: '#FBF8F2', color: '#1C1B18', fontWeight: 600, fontSize: 15, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>Next short story <Icon.chevronDown /></button>
-          <Link to="/create?type=short" aria-label="Post a new short story"
-            style={{ width: 56, height: 56, flex: '0 0 56px', borderRadius: 18, background: 'var(--gold)', color: '#1C1B18', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon.plus size={26} /></Link>
-        </div>
+        
       </div>
     </>,
   );

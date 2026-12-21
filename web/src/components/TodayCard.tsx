@@ -17,6 +17,7 @@ export function TodayCard() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   // Right after a guess the result shows for a few seconds, then the quiz folds away.
   const [justPlayed, setJustPlayed] = useState(false);
   useEffect(() => {
@@ -37,6 +38,18 @@ export function TodayCard() {
         <span className={`today-streak ${data.streak.days >= 3 ? 'hot' : ''}`}><span aria-hidden="true">🔥</span> {data.streak.days} {data.streak.days === 1 ? 'day' : 'days'}</span>
         <span className="today-done-next">New quiz tomorrow</span>
       </p>
+    );
+  }
+  // One row until tapped, so photos start higher on Home.
+  if (!expanded) {
+    return (
+      <button type="button" className="today-row" aria-expanded="false" onClick={() => setExpanded(true)}>
+        <span style={{ flex: 1, minWidth: 0 }}>
+          <strong>{q && !played ? 'Guess the place' : 'Question of the day'}</strong>
+          <small>{user && data.streak.days > 0 ? `${data.streak.days} day streak` : 'New every morning'}</small>
+        </span>
+        <span className="today-play">{q && !played ? 'Play' : 'Answer'}</span>
+      </button>
     );
   }
   const day = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'short' });

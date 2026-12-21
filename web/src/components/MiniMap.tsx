@@ -24,7 +24,7 @@ export function MiniMap({ lat, lng, size = 76, zoom = 9 }: { lat: number; lng: n
         <img key={`${x}-${y}`} src={`https://tile.openstreetmap.org/${zoom}/${((x % n) + n) % n}/${y}.png`} alt="" loading="lazy" draggable={false}
           style={{ position: 'absolute', left: left + x * TILE, top: top + y * TILE, width: TILE, height: TILE, maxWidth: 'none' }} />
       ))}
-      <span style={{ position: 'absolute', left: size / 2 - 7, top: size / 2 - 7, width: 14, height: 14, borderRadius: '50%', background: '#1F4D3A', border: '2.5px solid #FBF8F2', boxShadow: '0 1px 4px rgba(0,0,0,.35)' }} />
+      <span style={{ position: 'absolute', left: size / 2 - 7, top: size / 2 - 7, width: 14, height: 14, borderRadius: '50%', background: '#5B3DF5', border: '2.5px solid #FFFFFF', boxShadow: '0 1px 4px rgba(0,0,0,.35)' }} />
     </span>
   );
 }

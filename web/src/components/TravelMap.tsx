@@ -33,7 +33,7 @@ export function TravelMap({ username }: { username: string }) {
         </div>
         <span style={{ fontSize: 12, color: 'var(--muted)' }}>{summary}</span>
       </div>
-      <MapView pins={pins} color={layer === 'been' ? '#1F4D3A' : '#C77A12'} />
+      <MapView pins={pins} color={layer === 'been' ? '#5B3DF5' : '#FF6FA5'} />
       {empty && (
         <p style={{ margin: '8px 2px 0', fontSize: 13, color: 'var(--muted)' }}>
           {layer === 'been' ? 'Stories appear here once their place is found.' : 'Tap Want to go on a story or destination to plan your next trip.'}

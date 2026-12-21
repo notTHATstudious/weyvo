@@ -1,36 +1,42 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { api, sceneFor, TAG_LABEL, type TripCard } from '../api';
+import { Link, useNavigate } from 'react-router-dom';
+import { api, sceneFor, type TripCard } from '../api';
 import { Avatar } from '../components/Avatar';
 import { Footer } from '../components/Footer';
 import { useAuth } from '../auth';
 import { BottomNav } from '../components/BottomNav';
 import { Icon } from '../components/Icons';
 import { Photo } from '../components/Photo';
-import { Reactions } from '../components/Reactions';
 import { Empty, ErrorNote, Loading } from '../components/States';
 import { PlaceList } from './Places';
+import { Circles } from '../components/Circles';
 import { useApi } from '../useApi';
 import { TodayCard } from '../components/TodayCard';
 import { Wordmark } from '../components/Wordmark';
 
-const ALL_TABS = [
-  { id: 'following', label: 'Following' },
-  { id: 'latest', label: 'Latest' },
-  { id: 'places', label: 'Destinations' },
-  { id: 'issue', label: 'This week' },
+// One row of filters: the two feeds and this week's favourites, then moods matched on words in title and place.
+const MOODS = [
+  { id: 'beach', label: 'Beach', words: /beach|goa|\bsea\b|coast|island|gokarna|alibag|andaman|varkala|pondicherry|konkan/i },
+  { id: 'hills', label: 'Hills', words: /hill|mountain|trek|manali|spiti|ladakh|\bleh\b|himachal|shimla|lonavala|munnar|ooty|coorg|valley|ghat/i },
+  { id: 'road', label: 'Road trip', words: /road|drive|\bride\b|bike|highway/i },
+  { id: 'weekend', label: 'Weekend', words: /weekend/i },
 ] as const;
-type Tab = (typeof ALL_TABS)[number]['id'];
+type Tab = 'latest' | 'following' | 'issue' | (typeof MOODS)[number]['id'];
 
 export function Discover() {
   const { signedIn, user } = useAuth();
-  // Following needs an account; signed-out readers start on Latest.
-  const TABS = signedIn ? ALL_TABS : ALL_TABS.filter((t) => t.id !== 'following');
+  const TABS: { id: Tab; label: string }[] = [
+    { id: 'latest', label: 'All' },
+    ...(signedIn ? [{ id: 'following' as const, label: 'Following' }] : []),
+    ...MOODS,
+    { id: 'issue', label: 'This week' },
+  ];
   const [picked, setPicked] = useState<Tab | null>(null);
-  // New accounts follow no one yet, so they start on Latest; once they follow people, Following comes first.
+  // New accounts follow no one yet, so they start on All; once they follow people, Following comes first.
   const me = useApi(() => (user ? api.user(user.username) : Promise.resolve(null)), [user?.username]);
   const tab: Tab = picked ?? (signedIn && (me.data?.following ?? 0) > 0 ? 'following' : 'latest');
   const setTab = setPicked;
+  const mood = MOODS.find((m) => m.id === tab);
 
   return (
     <div className="app with-rail">
@@ -45,7 +51,8 @@ export function Discover() {
         </div>
       </div>
 
- <div style={{ padding: '0 20px 6px' }}><TodayCard /></div>
+      <Circles />
+      <div style={{ padding: '0 20px' }}><TodayCard /></div>
 
       <div role="tablist" aria-label="Discover sections" className="scroll-x" style={{ padding: '6px 20px 14px' }}>
         {TABS.map((t) => (
@@ -56,8 +63,7 @@ export function Discover() {
       <div style={{ padding: '0 20px' }}>
         {tab === 'following' && <FollowingTrips onBrowse={() => setTab('latest')} />}
         {tab === 'latest' && <LatestTrips />}
-
-        {tab === 'places' && <DiscoverPlaces />}
+        {mood && <MoodTrips key={mood.id} words={mood.words} label={mood.label} />}
         {tab === 'issue' && <ThisWeek />}
       </div>
       </div>
@@ -81,7 +87,7 @@ function ThisWeek() {
       <div className="week-hero">
         <p style={{ margin: 0, fontSize: 10, letterSpacing: '.22em', textTransform: 'uppercase', color: 'var(--gold)' }}>Weyvo · This week · {fmt(from)} – {fmt(now)}</p>
         <p className="display" style={{ margin: '8px 0 0', fontSize: 34 }}>Most loved this week</p>
-        <p style={{ margin: '8px 0 0', fontSize: 13, lineHeight: 1.5, color: '#CFC8BA' }}>Ranked by Been there, Want to go, saves and comments from the last 7 days.</p>
+        <p style={{ margin: '8px 0 0', fontSize: 13, lineHeight: 1.5, color: '#B9BDC9' }}>Ranked by Been there, Want to go, saves and comments from the last 7 days.</p>
       </div>
       {!data?.length ? (
         <p style={{ margin: '16px 2px 0', fontSize: 14, color: 'var(--ink-soft)' }}>Quiet week so far. Stories people love show up here.</p>
@@ -104,11 +110,6 @@ function ThisWeek() {
       )}
     </div>
   );
-}
-
-function DiscoverPlaces() {
-  const { data, loading } = useApi(() => api.places(), []);
-  return <PlaceList items={data} loading={loading} />;
 }
 
 function RailPlaces() {
@@ -210,29 +211,50 @@ function LatestTrips() {
   return <>{data.map((t) => <TripFeedCard key={t.id} trip={t} />)}</>;
 }
 
+function MoodTrips({ words, label }: { words: RegExp; label: string }) {
+  const { data, error, loading, retry } = useApi(() => api.feed('FULL'), []);
+  if (loading && !data) return <Loading />;
+  if (error) return <ErrorNote message={error.message} onRetry={retry} />;
+  const found = data?.filter((t) => words.test(`${t.title} ${t.place}`)) ?? [];
+  if (!found.length) return <Empty title={`No ${label.toLowerCase()} stories yet`} body="Been on one? Yours could be the first." cta={{ to: '/create', label: 'Write it' }} />;
+  return <>{found.map((t) => <TripFeedCard key={t.id} trip={t} />)}</>;
+}
+
+/** Photo, title, who and where, and one heart (Want to go). The other actions live inside the story. */
 function TripFeedCard({ trip }: { trip: TripCard }) {
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const [want, setWant] = useState<boolean | null>(null);
+  const wanted = want ?? trip.reactions.wantByMe;
+
+  async function toggle() {
+    if (!user) return navigate(`/signin?mode=join&next=${encodeURIComponent(`/trips/${trip.slug}`)}`);
+    setWant(!wanted);
+    try {
+      await api.react(trip.id, 'want', !wanted);
+    } catch {
+      setWant(wanted);
+    }
+  }
+
   return (
-    <article className="rise feed-card">
-      <Link to={`/u/${trip.author.username}`} className="feed-author">
-        <Avatar name={trip.author.displayName} url={trip.author.avatarUrl} />
-        <span style={{ flex: 1 }}>
-          <span style={{ display: 'block', fontSize: 14, fontWeight: 700 }}>{trip.author.username}</span>
-          <span style={{ display: 'block', marginTop: 1, fontSize: 12, color: 'var(--muted)' }}>{timeAgo(trip.publishedAt)}</span>
-        </span>
-      </Link>
-      <Link to={`/trips/${trip.slug}`} className="feed-cover">
+    <article className="feed-card">
+      <Link to={`/trips/${trip.slug}`} className="feed-cover" aria-label={trip.title}>
         <Photo scene={sceneFor(trip.id)} src={trip.cover?.url} />
-        <span className="feed-shade" aria-hidden="true" />
-        <div className="feed-top">
-          <span className="feed-glass">{trip.kind === 'FULL' ? 'Issue' : `Short story${trip.shortTag ? ` · ${TAG_LABEL[trip.shortTag]}` : ''}`}</span>
-          <span className="feed-mast">weyvo</span>
-        </div>
-        <div className="feed-text">
-          <p className="feed-place"><Icon.pin size={13} />{trip.place}</p>
-          <p className="display feed-title">{trip.title}</p>
-        </div>
       </Link>
-      <div className="feed-reactions"><Reactions tripId={trip.id} initial={trip.reactions} author={trip.author.username} /></div>
+      <div className="feed-row">
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <Link to={`/trips/${trip.slug}`} className="feed-title">{trip.title}</Link>
+          <p className="feed-by">{trip.place} · <Link to={`/u/${trip.author.username}`}>{trip.author.username}</Link> · {timeAgo(trip.publishedAt)}</p>
+        </div>
+        {user?.username !== trip.author.username && (
+          <button type="button" className={`icon-btn feed-heart ${wanted ? 'on' : ''}`} aria-label="Want to go" aria-pressed={wanted} onClick={toggle}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill={wanted ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <path d="M12 20s-7.5-4.6-9-9.6C2 7 4.2 4.5 7 4.5c2 0 3.8 1.1 5 3 1.2-1.9 3-3 5-3 2.8 0 5 2.5 4 5.9-1.5 5-9 9.6-9 9.6z" />
+            </svg>
+          </button>
+        )}
+      </div>
     </article>
   );
 }

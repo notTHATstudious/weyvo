@@ -1,31 +1,32 @@
-/* Design tokens: A's colours, B's type. Dark theme via [data-theme="dark"]. */
+/* Design tokens: Night Neon. Dark theme via [data-theme="dark"]. */
 :root {
-  --paper: #F3EEE5;
-  --card: #FBF8F2;
-  --ink: #1C1B18;
-  --ink-soft: #34312B;
-  --muted: #5E5A52;
-  --line: #DCD4C5;
-  --line-strong: #CFC5B3;
-  --green: #1F4D3A;
-  --green-dark: #133326;
-  --on-green: #FBF8F2;
-  --gold: #E3A23B;
-  --on-gold: #1C1B18;
-  --chip-gold-bg: #F1E3C4;
-  --chip-gold-fg: #6B4A12;
-  --nav-bg: #1C1B18;
-  --nav-fg: #CFC8BA;
-  --nav-active: #FBF8F2;
+  --paper: #FFFFFF;
+  --card: #F7F7FA;
+  --ink: #14151C;
+  --ink-soft: #3B3E4C;
+  --muted: #636879;
+  --line: #ECECF2;
+  --line-strong: #D9DAE3;
+  --green: #5B3DF5;
+  --green-dark: #4A2FD6;
+  --on-green: #FFFFFF;
+  --gold: #C6F432;
+  --on-gold: #14151C;
+  --heart: #FF6FA5;
+  --chip-gold-bg: #F3F1FE;
+  --chip-gold-fg: #3D27B8;
+  --nav-bg: #FFFFFF;
+  --nav-fg: #636879;
+  --nav-active: #5B3DF5;
 
-  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
 
   --radius-sm: 6px;
   --radius: 14px;
   --radius-lg: 22px;
   --pill: 999px;
-  --shadow: 0 18px 40px rgba(28, 27, 24, 0.14);
+  --shadow: 0 8px 24px rgba(10, 11, 16, 0.10);
   /* Width of the main reading/form column; wider on desktop. */
   --app-w: 480px;
 }
@@ -35,18 +36,22 @@
 }
 
 :root[data-theme='dark'] {
-  --paper: #121210;
-  --card: #1C1B18;
-  --ink: #F3EEE5;
-  --ink-soft: #D9D2C4;
-  --muted: #A8A193;
-  --line: #2E2C27;
-  --line-strong: #3D3A33;
-  --green: #4E9A76;
-  --green-dark: #3E8063;
-  --on-green: #0F1A14;
-  --chip-gold-bg: #3A2E17;
-  --chip-gold-fg: #F1D49A;
-  --nav-bg: #26241F;
-  --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  --paper: #0D0E12;
+  --card: #171920;
+  --ink: #F4F5F7;
+  --ink-soft: #C9CCD6;
+  --muted: #9A9FAD;
+  --line: #242730;
+  --line-strong: #343845;
+  --green: #C6F432;
+  --green-dark: #B2DE24;
+  --on-green: #0D0E12;
+  --gold: #8B6CFF;
+  --on-gold: #FFFFFF;
+  --chip-gold-bg: #221C3D;
+  --chip-gold-fg: #CDC0FF;
+  --nav-bg: #0D0E12;
+  --nav-fg: #9A9FAD;
+  --nav-active: #C6F432;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }

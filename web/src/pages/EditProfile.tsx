@@ -78,14 +78,14 @@ export function EditProfile() {
   return (
     <div className="app" style={{ paddingBottom: 40 }}>
       {/* Green cover band with the top bar on it, and the photo sitting across its lower edge. */}
-      <div style={{ position: 'relative', height: 150, background: 'linear-gradient(160deg, #2B6A50 0%, var(--green) 55%, #163A2B 100%)', color: '#FBF8F2' }}>
+      <div style={{ position: 'relative', height: 150, background: 'var(--card)', color: 'var(--ink)' }}>
         <span aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'radial-gradient(circle at 85% 10%, rgba(227,162,59,.35), transparent 45%)' }} />
         <div className="topbar" style={{ position: 'relative', padding: '12px 10px 4px', color: 'inherit' }}>
-          <BackButton fallback={`/u/${user.username}`} style={{ color: '#FBF8F2' }} />
+          <BackButton fallback={`/u/${user.username}`} style={{ color: 'var(--ink)' }} />
           <span style={{ fontSize: 15, fontWeight: 700 }}>Edit profile</span>
           <button type="button" onClick={() => save()} disabled={!ready}
             style={{ minWidth: 60, minHeight: 36, padding: '0 14px', borderRadius: 999, border: 0, fontSize: 14, fontWeight: 700,
-              background: ready ? 'var(--gold)' : 'rgba(255,255,255,.15)', color: ready ? '#1C1B18' : 'rgba(251,248,242,.6)', transition: 'background .2s' }}>
+              background: ready ? 'var(--gold)' : 'var(--line)', color: ready ? 'var(--on-gold)' : 'var(--muted)', transition: 'background .2s' }}>
             {busy === 'save' ? 'Saving…' : 'Done'}
           </button>
         </div>
@@ -96,7 +96,7 @@ export function EditProfile() {
           <span style={{ display: 'block', borderRadius: '50%', boxShadow: '0 10px 30px rgba(0,0,0,.18)', opacity: busy === 'photo' ? 0.6 : 1 }}>
             <Avatar name={name || user.displayName} url={user.avatarUrl} size={112} ring="var(--paper)" />
           </span>
-          <span aria-hidden="true" style={{ position: 'absolute', right: 2, bottom: 4, width: 36, height: 36, borderRadius: '50%', background: 'var(--gold)', color: '#1C1B18',
+          <span aria-hidden="true" style={{ position: 'absolute', right: 2, bottom: 4, width: 36, height: 36, borderRadius: '50%', background: 'var(--gold)', color: 'var(--on-gold)',
             border: '3px solid var(--paper)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" />

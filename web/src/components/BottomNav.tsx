@@ -22,13 +22,15 @@ export function BottomNav() {
   }, [user?.id]);
   const chats = useApi(() => (user ? api.chatUnread() : Promise.resolve({ count: 0 })), [user?.id, chatTick]);
   const onChat = location.pathname.startsWith('/chat');
+  // Phones show five buttons; the wide-screen sidebar also lists Short Stories and Plan a trip.
   const items = [
-    { to: '/discover', label: 'Discover', icon: <Icon.compass /> },
-    { to: '/shorts', label: newShorts ? 'Short Stories, new' : 'Short Stories', icon: <Icon.play />, dot: newShorts },
+    { to: '/discover', label: 'Home', icon: <Icon.home /> },
+    { to: '/shorts', label: newShorts ? 'Short Stories, new' : 'Short Stories', icon: <Icon.play />, dot: newShorts, desk: true },
+    { to: user ? '/chat' : '/signin?next=/chat', label: chats.data?.count && !onChat ? 'Messages, new' : 'Messages', icon: <Icon.chats />, dot: !!chats.data?.count && !onChat },
     { to: '/create', label: 'Create', icon: <Icon.plus />, create: true },
-    { to: user ? '/chat' : '/signin?next=/chat', label: chats.data?.count && !onChat ? 'Chats, new' : 'Chats', icon: <Icon.chats />, dot: !!chats.data?.count && !onChat },
-    { to: '/plan', label: 'Plan a trip', icon: <Icon.route /> },
-    { to: user ? `/u/${user.username}` : '/signin?next=/discover', label: 'Your magazine', icon: <Icon.user /> },
+    { to: '/places', label: 'Maps', icon: <Icon.route /> },
+    { to: '/plan', label: 'Plan a trip', icon: <Icon.pin />, desk: true },
+    { to: user ? `/u/${user.username}` : '/signin?next=/discover', label: 'Me', icon: <Icon.user /> },
   ];
 
   return (
@@ -36,7 +38,7 @@ export function BottomNav() {
       <Link to="/discover" className="nav-brand display" aria-label="Weyvo home">weyvo<Pin /></Link>
       {items.map((i) => (
         <NavLink key={i.to} to={i.to} aria-label={i.label}
-          className={({ isActive }) => [i.create ? 'create' : '', isActive && !i.create ? 'active' : ''].join(' ')}>
+          className={({ isActive }) => [i.create ? 'create' : '', i.desk ? 'nav-desk' : '', isActive && !i.create ? 'active' : ''].join(' ')}>
           <span style={{ position: 'relative', display: 'inline-flex' }}>
             {i.icon}
             {'dot' in i && i.dot && <span aria-hidden="true" style={{ position: 'absolute', top: -2, right: -4, width: 9, height: 9, borderRadius: '50%', background: 'var(--gold)', boxShadow: '0 0 0 2px var(--nav-bg)' }} />}

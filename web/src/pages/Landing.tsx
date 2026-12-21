@@ -61,22 +61,22 @@ export function Landing() {
           </Link>
           <Link to="/shorts" className="lift" style={{ position: 'absolute', left: 0, bottom: 0, width: 200, background: '#fff', padding: '10px 10px 14px', boxShadow: 'var(--shadow)', transform: 'rotate(-5deg)', textDecoration: 'none' }}>
             <div style={{ height: 170 }}><Photo scene="road" /></div>
-            <p className="display" style={{ margin: '10px 2px 0', fontSize: 19, color: '#1C1B18' }}>Sunday drive to Lonavala</p>
-            <p style={{ margin: '8px 2px 0', fontSize: 11 }}><span className="tag" style={{ background: '#F1E3C4', color: '#6B4A12' }}>Long drive</span></p>
+            <p className="display" style={{ margin: '10px 2px 0', fontSize: 19, color: '#171920' }}>Sunday drive to Lonavala</p>
+            <p style={{ margin: '8px 2px 0', fontSize: 11 }}><span className="tag" style={{ background: 'var(--chip-gold-bg)', color: 'var(--chip-gold-fg)' }}>Long drive</span></p>
           </Link>
-          <div style={{ position: 'absolute', right: 0, bottom: 30, background: '#1C1B18', color: '#FBF8F2', padding: '14px 16px', borderRadius: 14, display: 'flex', gap: 10, alignItems: 'center', boxShadow: 'var(--shadow)' }}>
+          <div style={{ position: 'absolute', right: 0, bottom: 30, background: '#171920', color: '#FFFFFF', padding: '14px 16px', borderRadius: 14, display: 'flex', gap: 10, alignItems: 'center', boxShadow: 'var(--shadow)' }}>
             <span style={{ color: 'var(--gold)' }}><Icon.pin /></span>
-            <div><p style={{ margin: 0, fontSize: 13, fontWeight: 600 }}>214 people</p><p style={{ margin: '2px 0 0', fontSize: 12, color: '#CFC8BA' }}>tapped "Want to go"</p></div>
+            <div><p style={{ margin: 0, fontSize: 13, fontWeight: 600 }}>214 people</p><p style={{ margin: '2px 0 0', fontSize: 12, color: '#B9BDC9' }}>tapped "Want to go"</p></div>
           </div>
         </div>
       </section>
 
-      <section aria-label="What you can make" style={{ background: '#1C1B18', color: '#FBF8F2' }}>
+      <section aria-label="What you can make" style={{ background: '#171920', color: '#FFFFFF' }}>
         <div className="app-wide" style={{ padding: '44px 24px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 28 }}>
           {pillars.map((p) => (
             <div key={p.n} style={{ display: 'flex', gap: 16 }}>
               <span className="display" style={{ fontSize: 36, color: 'var(--gold)' }}>{p.n}</span>
-              <div><p className="display" style={{ margin: 0, fontSize: 24 }}>{p.t}</p><p style={{ margin: '8px 0 0', fontSize: 14, lineHeight: 1.55, color: '#CFC8BA' }}>{p.d}</p></div>
+              <div><p className="display" style={{ margin: 0, fontSize: 24 }}>{p.t}</p><p style={{ margin: '8px 0 0', fontSize: 14, lineHeight: 1.55, color: '#B9BDC9' }}>{p.d}</p></div>
             </div>
           ))}
         </div>

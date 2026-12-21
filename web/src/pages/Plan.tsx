@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { ATLAS_URL, atlasLink } from '../atlas';
 import { BottomNav } from '../components/BottomNav';
 import { Pin } from '../components/Wordmark';
+import { saveNextTrip } from '../components/TripCountdown';
 
 /** BubDub's Atlas page colours, so the planner sits on the same background as Weyvo around it. */
 const ATLAS_BG = { light: '#F4EEE9', dark: '#14110F' } as const;
@@ -53,27 +54,27 @@ export function Plan() {
           </div>
           {/* The tagline as a masthead line: centred between two hairlines. */}
           <div aria-hidden="false" style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '14px 4px 4px' }}>
-            <span style={{ flex: 1, height: 1, background: `linear-gradient(to right, transparent, ${theme === 'dark' ? '#D9B26A' : '#A9711C'})`, opacity: .55 }} />
-            <span style={{ fontSize: 10, fontWeight: 600, letterSpacing: '.26em', textTransform: 'uppercase', whiteSpace: 'nowrap', color: theme === 'dark' ? '#D9B26A' : '#A9711C' }}>Plan less · Wander more</span>
-            <span style={{ flex: 1, height: 1, background: `linear-gradient(to left, transparent, ${theme === 'dark' ? '#D9B26A' : '#A9711C'})`, opacity: .55 }} />
+            <span style={{ flex: 1, height: 1, background: `linear-gradient(to right, transparent, ${theme === 'dark' ? 'var(--green)' : 'var(--green)'})`, opacity: .55 }} />
+            <span style={{ fontSize: 10, fontWeight: 600, letterSpacing: '.26em', textTransform: 'uppercase', whiteSpace: 'nowrap', color: theme === 'dark' ? 'var(--green)' : 'var(--green)' }}>Plan less · Wander more</span>
+            <span style={{ flex: 1, height: 1, background: `linear-gradient(to left, transparent, ${theme === 'dark' ? 'var(--green)' : 'var(--green)'})`, opacity: .55 }} />
           </div>
           {showInstall && <InstallSteps onClose={() => setShowInstall(false)} />}
         </header>
 
         {/* Atlas itself: the form, then the day-by-day plan, right here. */}
         <iframe key={src} src={src} title="BubDub's Atlas trip planner" allow="clipboard-write; web-share"
-          style={{ flex: 1, width: '100%', border: 0, display: 'block', background: ATLAS_BG[theme], marginBottom: 'calc(84px + env(safe-area-inset-bottom))' }} />
+          style={{ flex: 1, width: '100%', border: 0, display: 'block', background: ATLAS_BG[theme], marginBottom: 'calc(68px + env(safe-area-inset-bottom))' }} />
       </div>
       {prompt.show && (
         <div role="status" style={{ position: 'fixed', left: 0, right: 0, margin: '0 auto', bottom: 'calc(96px + env(safe-area-inset-bottom))', zIndex: 25,
           width: 'min(92vw, 440px)', display: 'flex', alignItems: 'center', gap: 10, padding: '9px 8px 9px 14px', borderRadius: 16,
-          background: '#1C1B18', color: '#FBF8F2', boxShadow: '0 8px 24px rgba(0,0,0,.25)', animation: 'riseIn .35s ease-out both' }}>
+          background: '#171920', color: '#FFFFFF', boxShadow: '0 8px 24px rgba(0,0,0,.25)', animation: 'riseIn .35s ease-out both' }}>
           <span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--gold)', flex: '0 0 8px' }} />
           <span style={{ flex: 1, fontSize: 13, lineHeight: 1.35 }}>Keep this plan offline: add BubDub's Atlas to your Home Screen.</span>
           <button type="button" onClick={() => { prompt.dismiss(); setShowInstall(true); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-            style={{ border: 0, borderRadius: 10, background: '#FBF8F2', color: '#1C1B18', fontSize: 12, fontWeight: 700, padding: '7px 12px', flex: '0 0 auto' }}>How</button>
+            style={{ border: 0, borderRadius: 10, background: '#FFFFFF', color: '#171920', fontSize: 12, fontWeight: 700, padding: '7px 12px', flex: '0 0 auto' }}>How</button>
           <button type="button" aria-label="Dismiss" onClick={prompt.dismiss}
-            style={{ border: 0, background: 'transparent', color: '#CFC8BA', fontSize: 18, lineHeight: 1, width: 30, height: 30, flex: '0 0 auto' }}>×</button>
+            style={{ border: 0, background: 'transparent', color: '#B9BDC9', fontSize: 18, lineHeight: 1, width: 30, height: 30, flex: '0 0 auto' }}>×</button>
         </div>
       )}
       <BottomNav />
@@ -93,6 +94,8 @@ function useInstallPrompt() {
     const atlasOrigin = new URL(ATLAS_URL).origin;
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== atlasOrigin || (e.data as { type?: string } | null)?.type !== 'atlas:planned') return;
+      const trip = e.data as { to?: unknown; depart?: unknown };
+      saveNextTrip(trip.to, trip.depart);
       try {
         if (Date.now() - Number(localStorage.getItem(PROMPTED) ?? 0) < 30 * 86_400_000) return;
         localStorage.setItem(PROMPTED, String(Date.now()));

@@ -14,7 +14,18 @@ const EARN: [string, string][] = [
 export function WeyPointsCard() {
   const { data } = useApi(() => api.myPoints(), []);
   const [open, setOpen] = useState(false);
+  const [shown, setShown] = useState(false);
   if (!data) return null;
+
+  if (!shown) {
+    return (
+      <button type="button" className="today-row" aria-expanded="false" onClick={() => setShown(true)} style={{ margin: '14px 20px 0', width: 'calc(100% - 40px)' }}>
+        <span style={{ flex: 1 }}><strong>Wey points</strong></span>
+        <strong style={{ color: 'var(--green)', fontSize: 18 }}>{data.balance.toLocaleString('en-IN')}</strong>
+        <span aria-hidden="true">⌄</span>
+      </button>
+    );
+  }
 
   const toNext = data.blockPoints - (data.balance % data.blockPoints);
   const progress = ((data.balance % data.blockPoints) / data.blockPoints) * 100;
@@ -22,15 +33,12 @@ export function WeyPointsCard() {
 
   return (
     <section aria-labelledby="wey-title" style={{ margin: '18px 20px 0', borderRadius: 24, padding: '20px 20px 16px', position: 'relative', overflow: 'hidden',
-      color: '#2A1E06', background: 'linear-gradient(135deg, #F7D58A 0%, #E3A23B 45%, #B97A1E 100%)',
-      boxShadow: '0 10px 30px rgba(185,122,30,.35), inset 0 1px 0 rgba(255,255,255,.5)' }}>
-      {/* soft shine across the card */}
-      <span aria-hidden="true" style={{ position: 'absolute', top: -60, right: -40, width: 200, height: 200, borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(255,255,255,.45), transparent 65%)', pointerEvents: 'none' }} />
+      color: 'var(--on-green)', background: 'var(--green)',
+      boxShadow: 'none' }}>
 
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, position: 'relative' }}>
         <h2 id="wey-title" style={{ margin: 0, fontSize: 11, fontWeight: 800, letterSpacing: '.22em', textTransform: 'uppercase' }}>Wey points</h2>
-        <span style={{ fontSize: 11, fontWeight: 700, padding: '4px 10px', borderRadius: 999, background: 'rgba(42,30,6,.12)' }}>
+        <span style={{ fontSize: 11, fontWeight: 700, padding: '4px 10px', borderRadius: 999, background: 'rgba(128,128,128,.12)' }}>
           {data.unlocked ? 'Ready to use' : `Unlocks ${unlocks}`}
         </span>
       </div>
@@ -47,8 +55,8 @@ export function WeyPointsCard() {
       <div style={{ marginTop: 14, position: 'relative' }}>
         <div role="progressbar" aria-label={`Points towards the next ₹${data.blockRupees}`} aria-valuemin={0} aria-valuemax={data.blockPoints}
           aria-valuenow={data.balance % data.blockPoints}
-          style={{ height: 8, borderRadius: 999, background: 'rgba(42,30,6,.15)', overflow: 'hidden' }}>
-          <div style={{ width: `${progress}%`, height: '100%', borderRadius: 999, background: '#2A1E06' }} />
+          style={{ height: 8, borderRadius: 999, background: 'rgba(128,128,128,.15)', overflow: 'hidden' }}>
+          <div style={{ width: `${progress}%`, height: '100%', borderRadius: 999, background: 'var(--on-green)' }} />
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 6, fontSize: 12, fontWeight: 600, opacity: 0.85 }}>
           <span>{toNext} to next ₹{data.blockRupees}</span>
@@ -58,17 +66,17 @@ export function WeyPointsCard() {
 
       <div style={{ display: 'flex', gap: 8, marginTop: 14, position: 'relative' }}>
         <button type="button" onClick={() => setOpen(!open)} aria-expanded={open}
-          style={{ flex: 1, minHeight: 40, borderRadius: 999, border: '1px solid rgba(42,30,6,.35)', background: 'transparent', color: 'inherit', fontSize: 13, fontWeight: 700 }}>
+          style={{ flex: 1, minHeight: 40, borderRadius: 999, border: '1px solid rgba(128,128,128,.35)', background: 'transparent', color: 'inherit', fontSize: 13, fontWeight: 700 }}>
           {open ? 'Hide' : 'How to earn'}
         </button>
         {data.unlocked && data.redeemableRupees > 0 && (
-          <Link to="/premium" style={{ flex: 1, minHeight: 40, borderRadius: 999, background: '#2A1E06', color: '#F7D58A', fontSize: 13, fontWeight: 700,
+          <Link to="/premium" style={{ flex: 1, minHeight: 40, borderRadius: 999, background: 'var(--on-green)', color: 'var(--green)', fontSize: 13, fontWeight: 700,
             display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>Use on Premium</Link>
         )}
       </div>
 
       {open && (
-        <ul style={{ listStyle: 'none', margin: '14px 0 0', padding: '12px 0 0', borderTop: '1px solid rgba(42,30,6,.2)', position: 'relative', display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <ul style={{ listStyle: 'none', margin: '14px 0 0', padding: '12px 0 0', borderTop: '1px solid rgba(128,128,128,.2)', position: 'relative', display: 'flex', flexDirection: 'column', gap: 8 }}>
           {EARN.map(([pts, what]) => (
             <li key={what} style={{ display: 'flex', gap: 12, alignItems: 'baseline', fontSize: 14 }}>
               <strong className="display" style={{ minWidth: 40, fontSize: 18 }}>{pts}</strong><span>{what}</span>

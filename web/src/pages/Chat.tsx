@@ -91,7 +91,7 @@ export function Chat() {
       <header className="chat-hero">
         <span aria-hidden="true" className="chat-hero-glow" />
         <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <h1 className="display" style={{ margin: 0, fontSize: 26, letterSpacing: '-.01em' }}>Chats</h1>
+          <h1 className="display" style={{ margin: 0, fontSize: 26, letterSpacing: '-.01em' }}>Messages</h1>
           <InfoButton open={info} onToggle={() => setInfo(!info)} />
         </div>
         {info && <ChatRules />}

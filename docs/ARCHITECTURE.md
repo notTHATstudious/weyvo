@@ -139,3 +139,9 @@ Snapchat-style one-to-one chat. Signed-in, verified accounts only.
 - Enforce the Content-Security-Policy (now report-only); weekly database backup; Play Store package.
 - Keep-awake pinger (cron-job.org) so the free API doesn't sleep; Razorpay webhook live; own domain.
 - PostHog analytics with a cookie notice, once user testing starts.
+
+## Look and navigation
+
+- **Night Neon** tokens in `web/src/styles/tokens.css`: dark by default (lime main, violet second), light mode in Settings (violet main, lime fills). Theme is stored as `weyvo-theme`; the small script in `index.html` applies it, and its sha256 is in `render.yaml`.
+- **Phone bar**: Home, Messages, +, Maps, Me. Short stories open from the circles on Home; Plan a trip is on Maps. The wide-screen sidebar lists everything.
+- **Trip countdown** (Maps): Atlas sends destination and start date to Weyvo only; kept in this device's `localStorage`.

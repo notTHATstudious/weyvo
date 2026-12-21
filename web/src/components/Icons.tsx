@@ -8,6 +8,7 @@ const svg = (size: number, children: ReactNode, strokeWidth = 1.8) => (
 );
 
 export const Icon = {
+  home: ({ size = 22 }: P) => svg(size, <><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" /></>),
   compass: ({ size = 22 }: P) => svg(size, <><circle cx="12" cy="12" r="9" /><path d="M15.5 8.5l-2 5-5 2 2-5z" /></>),
   play: ({ size = 22 }: P) => svg(size, <><rect x="6" y="3" width="12" height="18" rx="2" /><path d="M10.5 9.5v5l4-2.5z" /></>),
   plus: ({ size = 22 }: P) => svg(size, <path d="M12 5v14M5 12h14" />, 2.2),

@@ -43,7 +43,7 @@ export async function renderShareCard(trip: TripView, format: CardFormat): Promi
   ctx.fillRect(0, h * 0.4, w, h * 0.6);
 
   const pad = 84;
-  ctx.fillStyle = '#FBF8F2';
+  ctx.fillStyle = '#FFFFFF';
   ctx.textBaseline = 'alphabetic';
 
   // Wordmark and kind, top.
@@ -51,7 +51,7 @@ export async function renderShareCard(trip: TripView, format: CardFormat): Promi
   ctx.fillText('weyvo', pad, pad + 56);
   const markWidth = ctx.measureText('weyvo').width;
   drawPin(ctx, pad + markWidth + 16, pad + 16, 22);
-  ctx.fillStyle = '#FBF8F2';
+  ctx.fillStyle = '#FFFFFF';
   ctx.font = `600 28px ${BODY}`;
   const kind = trip.kind === 'FULL' ? 'FULL TRIP' : `SHORT STORY${trip.shortTag ? ` · ${TAG_LABEL[trip.shortTag].toUpperCase()}` : ''}`;
   spaced(ctx, kind, w - pad - spacedWidth(ctx, kind, 6), pad + 50, 6);
@@ -67,14 +67,14 @@ export async function renderShareCard(trip: TripView, format: CardFormat): Promi
   ctx.font = `500 28px ${BODY}`;
   ctx.fillStyle = 'rgba(251,248,242,.65)';
   ctx.fillText(`Read it on ${window.location.host}`, pad, h - pad);
-  ctx.fillStyle = '#FBF8F2';
+  ctx.fillStyle = '#FFFFFF';
   ctx.font = `800 ${titleSize}px ${DISPLAY}`;
   for (let i = lines.length - 1; i >= 0; i--) {
     ctx.fillText(lines[i], pad, y);
     y -= titleSize * 0.98;
   }
   ctx.font = `600 30px ${BODY}`;
-  ctx.fillStyle = '#E3A23B';
+  ctx.fillStyle = '#C6F432';
   spaced(ctx, trip.place.toUpperCase(), pad, y - 10, 7);
 
   return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Could not make the image'))), 'image/png'));
@@ -119,7 +119,7 @@ function drawPin(ctx: CanvasRenderingContext2D, x: number, y: number, w: number)
   g.addColorStop(0, '#FFF1C4');
   g.addColorStop(0.35, '#F2C566');
   g.addColorStop(0.75, '#D9982F');
-  g.addColorStop(1, '#A9711C');
+  g.addColorStop(1, '#5B3DF5');
   ctx.save();
   ctx.fillStyle = g;
   ctx.beginPath();

@@ -34,7 +34,7 @@ export function MapView({ pins, color, height = 260, zoom }: { pins: MapPin[]; c
     if (!m || !group) return;
     group.clearLayers();
     for (const p of pins) {
-      const marker = L.circleMarker([p.lat, p.lng], { radius: 8, color: '#FBF8F2', weight: 2, fillColor: color, fillOpacity: 1 });
+      const marker = L.circleMarker([p.lat, p.lng], { radius: 8, color: '#FFFFFF', weight: 2, fillColor: color, fillOpacity: 1 });
       marker.bindPopup(() => popup(p, (to) => navigate(to)));
       marker.addTo(group);
     }

@@ -1,23 +1,32 @@
+import { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { api, type PlaceSummary } from '../api';
 import { BottomNav } from '../components/BottomNav';
 import { MiniMap } from '../components/MiniMap';
 import { Empty, Loading } from '../components/States';
 import { useApi } from '../useApi';
-import { BackButton } from '../components/BackButton';
+import { TripCountdown } from '../components/TripCountdown';
+import { useTheme } from '../theme';
+
+// Loaded only on Maps: the map library is large.
+const MapView = lazy(() => import('../components/MapView').then((m) => ({ default: m.MapView })));
 
 /** Destinations with the most public stories, from real data. */
 export function Places() {
   const { data, loading } = useApi(() => api.places(), []);
+  const { theme } = useTheme();
+  const pins = (data ?? []).map((p) => ({ placeSlug: p.slug, name: p.name, country: p.country, lat: p.lat, lng: p.lng, trips: [] }));
   return (
     <div className="app">
-      <div className="topbar" style={{ padding: '12px 10px 4px' }}>
-        <BackButton fallback="/discover" />
-        <span style={{ fontSize: 13, color: 'var(--muted)' }}>Destinations</span>
-        <span style={{ width: 44 }} />
-      </div>
-      <div style={{ padding: '0 20px' }}>
-        <h1 className="display" style={{ margin: '8px 0 16px', fontSize: 38 }}>Where people went</h1>
+      <div style={{ padding: '14px 20px 0' }}>
+        <h1 className="display" style={{ margin: '0 0 14px', fontSize: 28 }}>Maps</h1>
+        {pins.length > 0 && (
+          <Suspense fallback={<Loading />}>
+            <MapView pins={pins} color={theme === 'dark' ? '#8B6CFF' : '#5B3DF5'} height={260} />
+          </Suspense>
+        )}
+        <TripCountdown />
+        <Link to="/plan" className="btn btn-primary btn-block" style={{ margin: '12px 0 16px' }}>Plan a trip</Link>
         <PlaceList items={data} loading={loading} />
       </div>
       <BottomNav />
