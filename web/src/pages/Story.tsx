@@ -85,6 +85,8 @@ export function Story() {
         </div>
       )}
 
+      {trip.kind === 'FULL' && <PlaceTiles stops={trip.stops ?? []} total={trip.totalStops ?? 0} tripId={trip.id} joinLink={`/signin?mode=join&next=${next}`} />}
+
       {trip.sections.map((s, i) => (
         <section key={i} className="rise">
           <div style={{ padding: '0 22px' }}>
@@ -107,8 +109,6 @@ export function Story() {
           )}
         </section>
       ))}
-
-      {trip.kind === 'FULL' && <PlaceTiles stops={trip.stops ?? []} total={trip.totalStops ?? 0} tripId={trip.id} joinLink={`/signin?mode=join&next=${next}`} />}
 
       {trip.locked ? (
         <>

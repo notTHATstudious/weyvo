@@ -32,7 +32,7 @@ export function TripCountdown() {
   const when = t.days === 0 ? 'today' : t.days === 1 ? 'tomorrow' : `in ${t.days} days`;
   return (
     <Link to={planLink({ to: t.to, depart: t.depart })} className="countdown">
-      <span>{t.to} {when}</span><span aria-hidden="true">›</span>
+      <span><strong>{t.to} {when}</strong><small>Open your plan</small></span><span aria-hidden="true" style={{ fontSize: 22 }}>›</span>
     </Link>
   );
 }

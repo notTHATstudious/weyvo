@@ -43,11 +43,11 @@ export function Reactions({ tripId, initial, author, showSave = true }: { tripId
 
   return (
     <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-      <button type="button" className="pill" aria-pressed={r.beenByMe} disabled={busy === 'been'} onClick={() => toggle('been')}>
-        Been there · {r.been}
+      <button type="button" className="pill been" aria-pressed={r.beenByMe} disabled={busy === 'been'} onClick={() => toggle('been')}>
+        <Icon.check size={16} /> Been {r.been}
       </button>
-      <button type="button" className="pill" aria-pressed={r.wantByMe} disabled={busy === 'want'} onClick={() => toggle('want')}>
-        Want to go · {r.want}
+      <button type="button" className="pill want" aria-pressed={r.wantByMe} disabled={busy === 'want'} onClick={() => toggle('want')}>
+        Want {r.want}
       </button>
       {showSave && (
         <button type="button" className="pill" aria-pressed={r.savedByMe} aria-label={r.savedByMe ? 'Saved' : 'Save'} disabled={busy === 'save'}

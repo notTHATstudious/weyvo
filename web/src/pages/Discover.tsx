@@ -12,6 +12,7 @@ import { PlaceList } from './Places';
 import { Circles } from '../components/Circles';
 import { useApi } from '../useApi';
 import { TodayCard } from '../components/TodayCard';
+import { TripCountdown } from '../components/TripCountdown';
 import { Wordmark } from '../components/Wordmark';
 
 // One row of filters: the two feeds and this week's favourites, then moods matched on words in title and place.
@@ -52,6 +53,7 @@ export function Discover() {
       </div>
 
       <Circles />
+      <TripCountdown />
       <div style={{ padding: '0 20px' }}><TodayCard /></div>
 
       <div role="tablist" aria-label="Discover sections" className="scroll-x" style={{ padding: '6px 20px 14px' }}>
@@ -224,36 +226,34 @@ function MoodTrips({ words, label }: { words: RegExp; label: string }) {
 function TripFeedCard({ trip }: { trip: TripCard }) {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const [want, setWant] = useState<boolean | null>(null);
-  const wanted = want ?? trip.reactions.wantByMe;
+  const [saved, setSaved] = useState<boolean | null>(null);
+  const isSaved = saved ?? trip.reactions.savedByMe;
 
   async function toggle() {
     if (!user) return navigate(`/signin?mode=join&next=${encodeURIComponent(`/trips/${trip.slug}`)}`);
-    setWant(!wanted);
+    setSaved(!isSaved);
     try {
-      await api.react(trip.id, 'want', !wanted);
+      await api.react(trip.id, 'save', !isSaved);
     } catch {
-      setWant(wanted);
+      setSaved(isSaved);
     }
   }
 
   return (
     <article className="feed-card">
-      <Link to={`/trips/${trip.slug}`} className="feed-cover" aria-label={trip.title}>
+      <div className="feed-cover">
         <Photo scene={sceneFor(trip.id)} src={trip.cover?.url} />
-      </Link>
-      <div className="feed-row">
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <Link to={`/trips/${trip.slug}`} className="feed-title">{trip.title}</Link>
-          <p className="feed-by">{trip.place} · <Link to={`/u/${trip.author.username}`}>{trip.author.username}</Link> · {timeAgo(trip.publishedAt)}</p>
-        </div>
+        <Link to={`/trips/${trip.slug}`} className="feed-link" aria-label={trip.title} />
+        <span className="feed-place">{trip.place.split(',')[0]}</span>
         {user?.username !== trip.author.username && (
-          <button type="button" className={`icon-btn feed-heart ${wanted ? 'on' : ''}`} aria-label="Want to go" aria-pressed={wanted} onClick={toggle}>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill={wanted ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-              <path d="M12 20s-7.5-4.6-9-9.6C2 7 4.2 4.5 7 4.5c2 0 3.8 1.1 5 3 1.2-1.9 3-3 5-3 2.8 0 5 2.5 4 5.9-1.5 5-9 9.6-9 9.6z" />
-            </svg>
+          <button type="button" className={`feed-save ${isSaved ? 'on' : ''}`} aria-label={isSaved ? 'Saved' : 'Save'} aria-pressed={isSaved} onClick={toggle}>
+            <Icon.bookmark size={22} filled={isSaved} />
           </button>
         )}
+        <div className="feed-over">
+          <Link to={`/trips/${trip.slug}`} className="feed-title">{trip.title}</Link>
+          <p className="feed-by">by <Link to={`/u/${trip.author.username}`}>{trip.author.username}</Link> · {timeAgo(trip.publishedAt)}</p>
+        </div>
       </div>
     </article>
   );
